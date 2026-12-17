@@ -101,6 +101,25 @@
         </div>
       </div>
 
+      <!-- MONTEURE (gekoppelt mit dem Spleißprotokoll) -->
+      <div class="form-group" style="margin-top: 10px;">
+        <label>Monteur(e) / Spleißer</label>
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 4px; background: var(--light-bg); padding: 8px 12px; border-radius: 4px; border: 1px solid var(--border-color);">
+          <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer; text-transform: none; font-size: 13px;">
+            <input type="checkbox" name="tech_select" value="Florian Elstein" checked onchange="updateTechnicianInputValue(this)">
+            Florian Elstein
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer; text-transform: none; font-size: 13px;">
+            <input type="checkbox" name="tech_select" value="Alexander Neubauer" onchange="updateTechnicianInputValue(this)">
+            Alexander Neubauer
+          </label>
+          <div style="display: flex; align-items: center; gap: 6px; margin-left: auto;">
+            <span style="font-size: 11px; color: #64748b; font-weight: bold;">Weitere:</span>
+            <input type="text" class="tech-other" placeholder="z. B. Partnerfirma" style="padding: 4px 8px; font-size: 12px; width: 150px;" oninput="updateTechnicianInputValue(this)">
+          </div>
+        </div>
+      </div>
+
       <!-- MATERIAL-LISTE & VERBRAUCH -->
       <div style="margin-top: 14px; background: var(--light-bg); padding: 12px; border-radius: 6px; border: 1px solid var(--border-color);">
         <h3 style="margin: 0 0 10px 0; font-size: 14px; color: var(--primary-color);">📦 Verwendetes Material & Mengen</h3>
@@ -145,7 +164,7 @@
       <div class="grid-2" style="margin-top: 8px;">
         <div class="form-group">
           <label>Patchkabel 5m</label>
-          <input type="text" id="mat_patchcabel" placerholders="z.B. 1 Stk.">
+          <input type="text" id="mat_patchcabel" placeholder="z. B. 1 Stk.">
         </div>
       </div>
         
@@ -190,20 +209,20 @@
       </div>
 
       <div class="grid-2" style="margin-top: 10px;">
-        <div class="form-group" style="grid-column: span 2;">
+        <div class="form-group" style="grid-column: 1 / -1;">
           <label>Monteur(e) / Spleißer</label>
           <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 4px; background: var(--light-bg); padding: 8px 12px; border-radius: 4px; border: 1px solid var(--border-color);">
             <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer; text-transform: none; font-size: 13px;">
-              <input type="checkbox" name="tech_select" value="Florian Elstein" checked onchange="updateTechnicianInputValue()">
+              <input type="checkbox" name="tech_select" value="Florian Elstein" checked onchange="updateTechnicianInputValue(this)">
               Florian Elstein
             </label>
             <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; cursor: pointer; text-transform: none; font-size: 13px;">
-              <input type="checkbox" name="tech_select" value="Alexander Neubauer" onchange="updateTechnicianInputValue()">
+              <input type="checkbox" name="tech_select" value="Alexander Neubauer" onchange="updateTechnicianInputValue(this)">
               Alexander Neubauer
             </label>
             <div style="display: flex; align-items: center; gap: 6px; margin-left: auto;">
               <span style="font-size: 11px; color: #64748b; font-weight: bold;">Weitere:</span>
-              <input type="text" id="inTechnicianOther" placeholder="z. B. Partnerfirma" style="padding: 4px 8px; font-size: 12px; width: 150px;" oninput="updateTechnicianInputValue()">
+              <input type="text" id="inTechnicianOther" class="tech-other" placeholder="z. B. Partnerfirma" style="padding: 4px 8px; font-size: 12px; width: 150px;" oninput="updateTechnicianInputValue(this)">
             </div>
           </div>
           <input type="hidden" id="inTechnician" value="Florian Elstein">

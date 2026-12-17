@@ -69,6 +69,21 @@ function goBack() {
   }
 }
 
+// Monteure aus Checkboxen und Freitext zusammenfassen (Spleiß- und Kastenprotokoll)
+function updateTechnicianInputValue(source) {
+  if (source && source.type === 'checkbox') {
+    document.querySelectorAll('input[name="tech_select"]').forEach(cb => {
+      if (cb.value === source.value) cb.checked = source.checked;
+    });
+  } else if (source) {
+    document.querySelectorAll('.tech-other').forEach(el => { if (el !== source) el.value = source.value; });
+  }
+  const names = [...document.querySelectorAll('#step-1 input[name="tech_select"]:checked')].map(cb => cb.value);
+  const other = document.getElementById('inTechnicianOther').value.trim();
+  if (other) names.push(other);
+  document.getElementById('inTechnician').value = names.join(', ');
+}
+
 function startMuffeWorkflow() {
   editingUnitIndex = -1;
   currentUnitType = 'Muffe';
@@ -464,15 +479,15 @@ function goBackFromAdjust() {
   }
 }
 
-function saveCurrentUnitAndAskNext() {
-  const unitName = document.getElementById('inUnitName').value || `${currentUnitType} ${completedUnits.length + 1}`;
+// Liest die sichtbare Spleißtabelle aus (für Muffe, Spleißbox und Kasten)
+function readSpliceTable() {
   const cassetteMap = new Map();
 
   document.querySelectorAll('#wizardTableBody tr').forEach(tr => {
     if (tr.classList.contains('cassette-header-row')) {
       const kId = tr.getAttribute('data-kassette-id') || 'K1';
       let kTitle = tr.getAttribute('data-kassette-title') || 'Kassette';
-      kTitle = kTitle.replace(/[^a-zA-Z0-9 :_()\-]/g, '').trim();
+      kTitle = kTitle.trim();
       if (!cassetteMap.has(kId)) {
         cassetteMap.set(kId, { title: kTitle, rows: [] });
       }
@@ -484,6 +499,8 @@ function saveCurrentUnitAndAskNext() {
       cassetteMap.get(kId).rows.push({
         nr: tr.cells[0].textContent.trim(),
         cassette: kId,
+        typeA: tr.getAttribute('data-type-a'),
+        typeB: tr.getAttribute('data-type-b'),
         colA: tr.cells[2].querySelector('select').selectedOptions[0].text,
         fasA: tr.cells[3].querySelector('input').value,
         colB: tr.cells[5].querySelector('select').selectedOptions[0].text,
@@ -494,10 +511,15 @@ function saveCurrentUnitAndAskNext() {
     }
   });
 
+  return Array.from(cassetteMap.values()).filter(c => c.rows.length > 0);
+}
+
+function saveCurrentUnitAndAskNext() {
+  const unitName = document.getElementById('inUnitName').value || `${currentUnitType} ${completedUnits.length + 1}`;
   const unitData = {
     type: currentUnitType,
     name: unitName,
-    cassettes: Array.from(cassetteMap.values())
+    cassettes: readSpliceTable()
   };
 
   if (editingUnitIndex >= 0) {
@@ -530,10 +552,8 @@ function editUnit(index) {
     tbody.appendChild(headerRow);
 
     cassette.rows.forEach(r => {
-      const isCorningA = (r.colA === "Blau" && parseInt(r.fasA) === 1) || (r.colA === "Orange" && parseInt(r.fasA) === 2);
-      const isCorningB = (r.colB === "Blau" && parseInt(r.fasB) === 1) || (r.colB === "Orange" && parseInt(r.fasB) === 2);
-      const typeA = isCorningA ? 'alt' : 'neu';
-      const typeB = isCorningB ? 'alt' : 'neu';
+      const typeA = r.typeA || 'neu';
+      const typeB = r.typeB || 'neu';
 
       const colObjA = PALETTES[typeA].find(c => c.name === r.colA) || PALETTES.neu[0];
       const colObjB = PALETTES[typeB].find(c => c.name === r.colB) || PALETTES.neu[0];

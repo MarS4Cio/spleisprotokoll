@@ -90,7 +90,7 @@ function startSwitchSpliceConfig() {
   const headerRow = document.createElement('tr');
   headerRow.className = 'cassette-header-row';
   headerRow.setAttribute('data-kassette-id', 'K1');
-  headerRow.setAttribute('data-kassette-title', `Kassette ${boxId}`);
+  headerRow.setAttribute('data-kassette-title', `Spleißkassette ${boxId}`);
   headerRow.innerHTML = `<td colspan="9">SPLEISSKASSETTE: ${boxId}</td>`;
   tbody.appendChild(headerRow);
 
@@ -119,26 +119,21 @@ function startSwitchSpliceConfig() {
   showStep('step-splice-adjust');
 }
 
-// Für die PDF-Erstellung: Material zusammenfassen
-function getFormattedMaterialSummary() {
-  const boxType = document.getElementById('mat_box_type')?.value || '';
-  const splices = document.getElementById('mat_splices_count')?.value || '';
-  const m20Pipe = document.getElementById('mat_m20_pipe')?.value.trim() || '';
-  const m20Clamps = document.getElementById('mat_m20_clamps')?.value.trim() || '';
-  const nym = document.getElementById('mat_nym_cable')?.value.trim() || '';
-  const oelflex = document.getElementById('mat_oelflex_cable')?.value.trim() || '';
-  const other = document.getElementById('mat_other')?.value.trim() || '';
-
-  let matList = [];
-  if (boxType && boxType !== 'Kein / Bestand') matList.push(`• Kasten: ${boxType}`);
-  if (splices) matList.push(`• Spleiße: ${splices} Stk.`);
-  if (m20Pipe) matList.push(`• M20 Stangenrohr: ${m20Pipe}`);
-  if (m20Clamps) matList.push(`• M20 Schellen: ${m20Clamps} Stk.`);
-  if (nym) matList.push(`• NYM-J 3x1,5mm²: ${nym}`);
-  if (oelflex) matList.push(`• 2YSLCY 3x1,5mm² (Ölflex): ${oelflex}`);
-  if (other) matList.push(`• Sonstiges: ${other}`);
-
-  return matList.length > 0 ? matList.join('\n') : 'Standard-Material';
+// Für die PDF-Erstellung: nur ausgefülltes Material
+function getMaterialList() {
+  const val = id => (document.getElementById(id)?.value || '').trim();
+  const pieces = v => /^\d+$/.test(v) ? `${v} Stk.` : v;
+  const meters = v => /^\d+([.,]\d+)?$/.test(v) ? `${v.replace('.', ',')} m` : v;
+  return [
+    { label: 'LWL-Kasten', value: val('mat_box_type') },
+    { label: 'Spleiße', value: pieces(val('mat_splices_count')) },
+    { label: 'Patchkabel 5 m', value: pieces(val('mat_patchcabel')) },
+    { label: 'M20 Stangenrohr', value: val('mat_m20_pipe') },
+    { label: 'M20 Schellen', value: pieces(val('mat_m20_clamps')) },
+    { label: 'NYM-J 3x1,5', value: meters(val('mat_nym_cable')) },
+    { label: '2YSLCY 3x1,5 (Ölflex)', value: meters(val('mat_oelflex_cable')) },
+    { label: 'Sonstiges', value: val('mat_other'), span: 2 }
+  ].filter(m => m.value);
 }
 
 // Direktes Weiterleiten nach der Kasten-Spleißtabelle zu den Fotos

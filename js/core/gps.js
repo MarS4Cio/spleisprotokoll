@@ -1,10 +1,10 @@
-function getCurrentLocation() {
+function getCurrentGPS(inputId) {
   if (!navigator.geolocation) {
     alert("Geolocation wird von diesem Smartphone / Browser nicht unterstützt.");
     return;
   }
 
-  const locInput = document.getElementById('inLocation');
+  const locInput = document.getElementById(inputId);
   const origVal = locInput.value;
   locInput.value = "📍 Standort wird ermittelt...";
 
