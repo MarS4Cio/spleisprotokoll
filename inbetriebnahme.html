@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inbetriebnahmeprotokoll</title>
-  <link rel="stylesheet" href="css/inbetriebnahme.css?v=5">
+  <link rel="stylesheet" href="css/inbetriebnahme.css?v=6">
 </head>
 <body>
 
@@ -68,7 +68,7 @@
 
   <section class="breit">
     <h3>5. Bemerkung</h3>
-    <div id="bemerkung" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Bemerkung"></div>
+    <div id="bemerkung" data-name="IN_Text" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Bemerkung"></div>
     <div class="kaestchen">
       <label class="haken">Einstellungen in Absprache mit Kunden oder Heizungsbauer: <input type="checkbox" name="IN_Absprache"></label>
       <label class="haken">Betriebsvorschriften ausgehändigt: <input type="checkbox" name="IN_Vorschriften"></label>
@@ -82,18 +82,19 @@
   <footer>
     <label>Ort, Datum: <input name="IN_OrtDatum"></label>
     <div class="unterschrift">Unterschrift: <canvas id="unterschrift" width="900" height="240" aria-label="Unterschriftsfeld"></canvas>
-      <button type="button" id="btnLoeschen">Löschen</button></div>
+      <button type="button" id="btnLoeschen" class="loeschen">Löschen</button></div>
   </footer>
 </form>
 
 <dialog id="ablage">
   <h2>Demo: So würde es abgelegt</h2>
   <p>Es wurde nichts an Salesforce übertragen.</p>
-  <dl><dt>Objekt</dt><dd id="abObjekt"></dd><dt>Datei</dt><dd id="abDatei"></dd><dt>Felder</dt><dd id="abFelder"></dd><dt>Noch leer</dt><dd id="abLeer"></dd></dl>
+  <dl></dl>
   <form method="dialog"><button class="haupt">Schließen</button></form>
 </dialog>
 
-<script src="js/inbetriebnahme-daten.js?v=5"></script>
-<script src="js/inbetriebnahme.js?v=5"></script>
+<script src="js/formular.js?v=6"></script>
+<script src="js/inbetriebnahme-daten.js?v=6"></script>
+<script src="js/inbetriebnahme.js?v=6"></script>
 </body>
 </html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entstörungsbericht</title>
+  <link rel="stylesheet" href="css/inbetriebnahme.css?v=6">
+  <link rel="stylesheet" href="css/entstoerung.css?v=6">
+</head>
+<body>
+
+<!-- Bedienleiste, erscheint nicht im PDF -->
+<nav class="leiste">
+  <a href="index.html">Zurück</a>
+  <strong>Demo</strong>
+  <button type="button" id="btnPdf">PDF erstellen</button>
+  <button type="button" id="btnAblegen" class="haupt">In Salesforce ablegen</button>
+</nav>
+<p class="legende"><span class="sf">Blau</span> kommt fest aus Salesforce. Alles andere tragt ihr vor Ort ein.</p>
+
+<form id="protokoll" autocomplete="off">
+  <header>
+    <img src="GUH_Logo.png" alt="Geothermie Unterhaching">
+    <div class="einsatz">
+      <label>Wochenendeinsatz <input type="checkbox" name="EI_Wochenende"></label>
+      <label>Feiertagseinsatz <input type="checkbox" name="EI_Feiertag"></label>
+      <label>Einsatz nach 20 Uhr <input type="checkbox" name="EI_Nach20"></label>
+    </div>
+    <h1>Entstörungsbericht</h1>
+  </header>
+
+  <div class="raster">
+    <div class="b12 grau">Auftraggeber:<br>Geothermie Unterhaching GmbH &amp; Co. KG</div>
+
+    <div class="b6 grau"><label class="hoch">Einsatzort/Objektanschrift: <input name="OB_Adresse" readonly></label></div>
+    <div class="b6 grau">Ansprechpartner Objekt:
+      <label>Name: <input name="OB_Name" readonly></label>
+      <label>Telefon/Mobil: <input name="OB_Tel" readonly></label></div>
+
+    <div class="b6"><label class="hoch">Station-Nr./Produkt-Nr. (PEWO Typenschild): <input name="ST_Nr"></label></div>
+    <div class="b6"><label class="hoch">MAC-Nr.: <input name="ST_Mac"></label></div>
+    <div class="b6 grau"><label>Servotel-Störungsnummer: <input name="ST_Servotel"></label></div>
+    <div class="b6 grau"><label>Regler-Nr.: <input name="ST_Regler" readonly></label></div>
+
+    <div class="b12"><span id="lFehler">Fehlerbeschreibung/Entstörungsbericht:</span>
+      <div class="text gross" data-name="FE_Text" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="lFehler"></div></div>
+
+    <div class="b6 grau reihe">Störung beseitigt:
+      <label>Ja <input type="checkbox" name="FE_BeseitigtJa" data-gruppe="beseitigt"></label>
+      <label>Nein <input type="checkbox" name="FE_BeseitigtNein" data-gruppe="beseitigt"></label></div>
+    <div class="b6 grau reihe">
+      <label>Primärseite <input type="checkbox" name="FE_Primaer"></label>
+      <label>Sekundärseite <input type="checkbox" name="FE_Sekundaer"></label></div>
+    <div class="b6 reihe"><span class="ganz">Störungspriorität:</span>
+      <label>T1 <input type="checkbox" name="PR_T1" data-gruppe="prio"></label>
+      <label>T2 <input type="checkbox" name="PR_T2" data-gruppe="prio"></label>
+      <label>T3 <input type="checkbox" name="PR_T3" data-gruppe="prio"></label>
+      <label>Express <input type="checkbox" name="PR_Express" data-gruppe="prio"></label></div>
+    <div class="b6 reihe"><span class="ganz">Anlagen zum Bericht:</span>
+      <label>Ja <input type="checkbox" name="AL_Ja" data-gruppe="anlagen"></label>
+      <label>Nein <input type="checkbox" name="AL_Nein" data-gruppe="anlagen"></label></div>
+    <div class="b12 grau reihe">Vorprüfung der Visualisierung:
+      <label>Ja <input type="checkbox" name="VP_Ja" data-gruppe="visu"></label>
+      <label>Nein <input type="checkbox" name="VP_Nein" data-gruppe="visu"></label></div>
+
+    <div class="b12 material">
+      <span>Eingesetztes Material:</span><span>Menge:</span><span>Bemerkung:</span>
+      <div class="text" data-name="MA_1" contenteditable="true" role="textbox" aria-label="Material 1"></div>
+      <div class="text" data-name="MA_1Menge" contenteditable="true" role="textbox" aria-label="Menge 1"></div>
+      <div class="text bem" data-name="MA_Bemerkung" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Bemerkung zum Material"></div>
+      <div class="text" data-name="MA_2" contenteditable="true" role="textbox" aria-label="Material 2"></div>
+      <div class="text" data-name="MA_2Menge" contenteditable="true" role="textbox" aria-label="Menge 2"></div>
+    </div>
+
+    <div class="b4"><label class="hoch">Meldedatum: <input name="ZE_Meldedatum"></label></div>
+    <div class="b4"><label class="hoch">Uhrzeit Anruf Kunde: <input name="ZE_Anruf"></label></div>
+    <div class="b4"><label class="hoch">Fahrzeit (h): <input name="ZE_Fahrzeit" inputmode="decimal"></label></div>
+    <div class="b4 grau"><label class="hoch">Bearbeitungsdatum: <input name="ZE_Datum"></label></div>
+    <div class="b4 grau">Uhrzeit Beginn &amp; Ende Arbeit:
+      <div class="zeiten"><input name="ZE_Beginn" aria-label="Beginn" inputmode="numeric" placeholder="15:00"> - <input name="ZE_Ende" aria-label="Ende" inputmode="numeric" placeholder="16:30"></div></div>
+    <div class="b4 grau"><label class="hoch">Arbeitszeit (h): <input name="ZE_Arbeitszeit" inputmode="decimal"></label></div>
+
+    <div class="b12 hinweis">Wir weisen darauf hin, dass im Falle einer Störungsursache auf der Seite Ihrer Hausanlage/-verteilung (Sekundärseite), der Vorort-Einsatz des Servicetechnikers inkl. Anfahrt und Fehlersuche für Sie kostenpflichtig wird.</div>
+
+    <div class="b6 grau"><label class="hoch">Name Servicetechniker: <input name="UN_Techniker"></label></div>
+    <div class="b6 grau sign">Unterschrift Servicetechniker: <button type="button" class="loeschen" id="loeschenTechniker">Löschen</button>
+      <canvas id="signTechniker" width="900" height="200" aria-label="Unterschrift Servicetechniker"></canvas></div>
+    <div class="b6"><label class="hoch">Name Kunde: <input name="UN_Kunde"></label>
+      <p id="kundeHinweis"></p></div>
+    <div class="b6 sign">Unterschrift Kunde: <button type="button" class="loeschen" id="loeschenKunde">Löschen</button>
+      <canvas id="signKunde" width="900" height="200" aria-label="Unterschrift Kunde"></canvas></div>
+  </div>
+</form>
+
+<dialog id="ablage">
+  <h2>Demo: So würde es abgelegt</h2>
+  <p>Es wurde nichts an Salesforce übertragen.</p>
+  <dl></dl>
+  <form method="dialog"><button class="haupt">Schließen</button></form>
+</dialog>
+
+<dialog id="fehlt">
+  <h2>Es fehlt noch etwas</h2>
+  <ul></ul>
+  <form method="dialog"><button class="haupt" value="zurueck">Ergänzen</button> <button value="trotzdem" id="btnTrotzdem">PDF trotzdem erstellen</button></form>
+</dialog>
+
+<script src="js/formular.js?v=6"></script>
+<script src="js/entstoerung-daten.js?v=6"></script>
+<script src="js/entstoerung.js?v=6"></script>
+</body>
+</html>

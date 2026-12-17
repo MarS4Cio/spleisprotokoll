@@ -1,0 +1,70 @@
+/* Entstörungsbericht: Tabellenlayout wie im bisherigen Formular, Grundlage ist inbetriebnahme.css */
+#protokoll { font-size: 14px; }
+header { display: grid; grid-template-columns: 1fr auto; align-items: center; text-align: left; }
+h1 { grid-column: 1 / -1; margin: 14px 0 16px; text-align: center; }
+.einsatz { padding: 8px 12px; border: 1px solid #94a3b8; }
+#protokoll .einsatz label { justify-content: space-between; align-items: center; gap: 20px; margin: 2px 0; }
+
+.raster { display: grid; grid-template-columns: repeat(12, 1fr); border: solid var(--linie); border-width: 1px 0 0 1px; }
+.raster > div { min-width: 0; padding: 7px 9px; border: solid var(--linie); border-width: 0 1px 1px 0; }
+.b12 { grid-column: span 12; } .b6 { grid-column: span 6; } .b4 { grid-column: span 4; }
+.grau { background: #ededed; }
+.raster label { margin: 0 !important; }
+#protokoll .raster input:not([type=checkbox]) { padding: 4px 5px; border: 0; background: #f7f9fa; }
+#protokoll .raster .grau input:not([type=checkbox]) { background: #fff; }
+#protokoll .raster input[readonly] { background: var(--blau) !important; }
+#protokoll label.hoch { flex-direction: column; align-items: stretch; gap: 4px; white-space: normal; }
+label.hoch input { flex: none !important; }
+.grau:not(.reihe) label + label { margin-top: 5px !important; }
+
+.reihe { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+#protokoll .reihe label { align-items: center; }
+.ganz { flex-basis: 100%; }
+.text { min-height: 34px; padding: 4px 5px; background: #f7f9fa; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gross { min-height: 130px; margin-top: 5px; }
+.raster > .material { display: grid; grid-template-columns: 1fr 90px 35%; gap: 1px; padding: 0; background: var(--linie); }
+.material > * { padding: 7px 9px; background: #fff; }
+.material .text { background: #f7f9fa; }
+.material .bem { grid-column: 3; grid-row: 2 / span 2; }
+.zeiten { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.hinweis { font-size: 13px; }
+.sign { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px; }
+.sign canvas { flex: 1 0 100%; height: 74px; border: 0; }
+.grau.sign canvas { background: #fff; }
+.sign .loeschen { padding: 3px 8px; font-size: 12px; }
+#kundeHinweis { margin: 6px 0 0; font-size: 13px; color: #475569; }
+#kundeHinweis.pflicht { color: #b03a08; font-weight: 600; }
+#fehlt ul { margin: 0 0 18px; padding-left: 20px; }
+
+@media screen and (max-width: 720px) {
+  #protokoll { font-size: 16px; padding: 16px 10px; }
+  header { grid-template-columns: 1fr; gap: 14px; justify-items: center; }
+  .einsatz { width: 100%; }
+  #protokoll .einsatz label { margin: 8px 0; }
+  .b6, .b4 { grid-column: span 12; }
+  #protokoll .raster input:not([type=checkbox]) { min-height: 42px; }
+  .reihe { gap: 12px 22px; }
+  .raster > .material { grid-template-columns: 1fr 80px; }
+  .material span:nth-child(3) { grid-column: 1 / -1; grid-row: 4; }
+  .material .bem { grid-column: 1 / -1; grid-row: 5; }
+  .text { min-height: 42px; }
+  .sign canvas { height: 110px; }
+  .sign .loeschen { padding: 8px 12px; font-size: 14px; }
+}
+
+@media print {
+  #protokoll { font-size: 9.2pt; }
+  h1 { margin: 4mm 0 4mm; }
+  .grau { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #protokoll .raster input:not([type=checkbox]), #protokoll .raster input[readonly], .text, .sign canvas { background: none !important; }
+  #protokoll .raster input:not([type=checkbox]) { min-height: 0; padding: 1px 0; }
+  .raster > div { padding: 1.4mm 2mm; break-inside: avoid; }
+  .text { min-height: 7mm; padding: 1px 0; }
+  .gross { min-height: 38mm; }
+  .raster > .material { padding: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .material .text { padding: 1.4mm 2mm; background: #fff !important; }
+  .sign canvas { height: 14mm; }
+  .hinweis { font-size: 8.6pt; }
+  #kundeHinweis { display: none; }
+  ::placeholder { color: transparent; }
+}

@@ -53,7 +53,7 @@ textarea { display: block; height: 2.9em; resize: none; overflow: hidden; backgr
 footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; align-items: end; margin-top: 6mm; }
 .unterschrift { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; }
 canvas { flex: 1; min-width: 0; width: 150px; height: 64px; border-bottom: 1px solid var(--linie); background: #f4f7f9; touch-action: none; cursor: crosshair; }
-#btnLoeschen { padding: 6px 10px; font-size: 13px; }
+.loeschen { padding: 6px 10px; font-size: 13px; }
 
 /* Ablage-Fenster */
 dialog { width: min(480px, 92vw); padding: 22px; border: 0; border-radius: 6px; }
@@ -85,7 +85,7 @@ dt { color: #475569; } dd { margin: 0; overflow-wrap: anywhere; }
   @page { size: A4; margin: 10mm 14mm; }
   body { background: none; font-size: 9.4pt; }
   :focus-visible { outline: none; }
-  .leiste, .legende, #btnLoeschen, dialog { display: none !important; }
+  .leiste, .legende, .loeschen, dialog { display: none !important; }
   #protokoll { max-width: none; margin: 0; padding: 0; }
   #protokoll input[readonly], canvas { background: none; }
   #protokoll select { background: none; }

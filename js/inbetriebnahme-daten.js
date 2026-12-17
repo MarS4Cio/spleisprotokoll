@@ -12,7 +12,6 @@ const REGELKREISE = ['WW', 'HK0', 'HK1', 'HK2'];
 const NUTZUNGSZEIT = '06:00 - 22:00';
 const STATUS = ['Ein', 'Aus'];
 const STW_STB = '99';
-const heute = new Date();
 const STANDARDWERTE = {
   AN_Bj: heute.toLocaleDateString('de-DE', { month: '2-digit', year: 'numeric' }).replace('.', '/'),
   WM_Typ: 'UH50',
@@ -20,7 +19,7 @@ const STANDARDWERTE = {
   R1_S: 'Ein',
   TW_Hz: '50',
   TW_Ww: '60',
-  IN_OrtDatum: 'Unterhaching, ' + heute.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })
+  IN_OrtDatum: 'Unterhaching, ' + heuteText
 };
 
 // Hier kommt später die echte Übergabe an Salesforce hin

@@ -1,6 +1,3 @@
-const $ = id => document.getElementById(id);
-const form = $('protokoll');
-
 // Regelkreise: 1 ist immer Fernwärme, nur dort gibt es eine Ventillaufzeit, dafür keine Nutzungszeit
 const attr = (k, feld, name) => `name="R${k}_${feld}" aria-label="Regelkreis ${k} ${name}"`;
 const zeile = (name, zelle) => `<tr><th>${name}</th>${[1, 2, 3, 4].map(zelle).join('')}</tr>`;
@@ -65,40 +62,19 @@ document.querySelectorAll('[data-feld]').forEach(haken => {
 SALESFORCE_FELDER.forEach(name => { form.elements[name].value = SALESFORCE_TEXT; });
 Object.entries(STANDARDWERTE).forEach(([name, wert]) => { form.elements[name].value = wert; });
 
-// Unterschrift mit Finger, Stift oder Maus
-const flaeche = $('unterschrift'), stift = flaeche.getContext('2d');
-let unterschrieben = false;
-stift.lineWidth = 5; stift.lineCap = stift.lineJoin = 'round';
-const punkt = e => {
-  const r = flaeche.getBoundingClientRect();
-  return [(e.clientX - r.left) * flaeche.width / r.width, (e.clientY - r.top) * flaeche.height / r.height];
-};
-flaeche.onpointerdown = e => { flaeche.setPointerCapture(e.pointerId); stift.beginPath(); stift.moveTo(...punkt(e)); };
-flaeche.onpointermove = e => {
-  if (!flaeche.hasPointerCapture(e.pointerId)) return;
-  stift.lineTo(...punkt(e)); stift.stroke(); unterschrieben = true;
-};
-$('btnLoeschen').onclick = () => { stift.clearRect(0, 0, flaeche.width, flaeche.height); unterschrieben = false; };
+const unterschrift = unterschriftsfeld($('unterschrift'), $('btnLoeschen'));
+const dateiname = () => sichererName(`Inbetriebnahme ${form.elements.AN_Nr.value || heuteText}`);
+$('btnPdf').onclick = () => pdfErstellen(dateiname());
 
-// PDF über die Druckfunktion des Browsers, der Seitentitel wird zum Dateinamen
-const dateiname = () => `Inbetriebnahme ${form.elements.AN_Nr.value || heute.toLocaleDateString('de-DE')}`.replace(/[/\\?%*:|"<>]/g, '');
-$('btnPdf').onclick = () => { document.title = dateiname(); window.print(); };
-
-// Ablage: sammelt alle Felder unter denselben Namen wie in der Word-Vorlage für PDF Butler
+// Ablage: Feldnamen sind dieselben wie in der Word-Vorlage für PDF Butler
 $('btnAblegen').onclick = async () => {
-  const felder = {};
-  const leer = [];
-  [...form.elements].filter(el => el.name).forEach(el => {
-    felder[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
-    if (felder[el.name] === '' && !el.disabled) leer.push(el.name);
-  });
-  felder.IN_Text = $('bemerkung').innerText.trim();
-  felder.IN_Sign = unterschrieben ? flaeche.toDataURL('image/png') : '';
+  const { felder, leer } = felderSammeln();
+  felder.IN_Sign = unterschrift.bild();
   await anSalesforceUebergeben(felder);
-
-  $('abObjekt').textContent = felder.AN_Nr ? `Anlage ${felder.AN_Nr}` : 'Anlagennummer fehlt noch';
-  $('abDatei').textContent = dateiname() + '.pdf';
-  $('abFelder').textContent = `${Object.keys(felder).length} Felder`;
-  $('abLeer').textContent = `${leer.length} Eingabefelder` + (unterschrieben ? '' : ', Unterschrift fehlt');
-  $('ablage').showModal();
+  ablageZeigen({
+    Objekt: felder.AN_Nr ? `Anlage ${felder.AN_Nr}` : 'Anlagennummer fehlt noch',
+    Datei: dateiname() + '.pdf',
+    Felder: `${Object.keys(felder).length} Felder`,
+    'Noch leer': `${leer.length} Eingabefelder` + (unterschrift.vorhanden() ? '' : ', Unterschrift fehlt')
+  });
 };
