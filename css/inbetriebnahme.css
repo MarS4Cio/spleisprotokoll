@@ -1,0 +1,94 @@
+@font-face { font-family: Montserrat; src: url(../fonts/montserrat-latin-400-normal.woff2); font-weight: 400; }
+@font-face { font-family: Montserrat; src: url(../fonts/montserrat-latin-600-normal.woff2); font-weight: 600; }
+:root { --petrol: #175467; --blau: #d5edf6; --linie: #0f172a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #e9eef1; color: #0f172a; font: 15px/1.35 Montserrat, Arial, sans-serif; }
+
+/* Bedienleiste */
+.leiste { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 16px; background: var(--petrol); color: #fff; }
+.leiste a { color: #fff; padding: 10px 0; }
+.leiste label { flex: 1; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
+.leiste select { flex: 1; min-width: 200px; max-width: 360px; padding: 9px; font: inherit; border: 0; border-radius: 4px; }
+button { padding: 10px 16px; border: 1px solid var(--petrol); border-radius: 4px; background: #fff; color: var(--petrol); font: 600 15px Montserrat, Arial, sans-serif; cursor: pointer; }
+button.haupt { background: #c2410c; border-color: #c2410c; color: #fff; }
+.legende { max-width: 210mm; margin: 14px auto 0; padding: 0 16px; }
+.sf { background: var(--blau); padding: 1px 6px; }
+:focus-visible { outline: 2px solid #c2410c; outline-offset: 1px; }
+
+/* Protokollblatt */
+#protokoll { max-width: 210mm; margin: 14px auto 40px; padding: 10mm 14mm; background: #fff; }
+header { text-align: center; }
+header img { height: 18mm; max-width: 100%; }
+h1 { margin: 6px 0 22px; font-size: 20px; font-weight: 400; }
+h2, h3 { margin: 0 0 10px; font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+h2 { font-size: 17px; } h3 { font-size: 16px; }
+section > :not(h2) + h3 { margin-top: 24px; }
+.spalten { display: grid; grid-template-columns: 1fr 1fr; }
+section { padding: 0 5mm 8mm 0; min-width: 0; }
+section:nth-child(even) { padding: 0 0 8mm 5mm; border-left: 1px solid var(--linie); }
+section p { margin: 0 0 9px; }
+#protokoll label { display: flex; align-items: baseline; gap: 6px; margin-bottom: 9px; white-space: nowrap; }
+.zeile { display: flex; gap: 10px; }
+.zeile { flex-wrap: wrap; column-gap: 10px; row-gap: 0; }
+.zeile label { flex: 1 1 0; min-width: max-content; }
+.zeile input:not([type=checkbox]) { width: 0 !important; min-width: 2.6em !important; }
+.zeile input[readonly] { min-width: 3.9em !important; }
+.halb { width: 55%; }
+#protokoll input:not([type=checkbox]) { flex: 1; width: 100%; min-width: 0; padding: 2px 3px; border: 0; border-bottom: 1px solid var(--linie); border-radius: 0; background: none; color: inherit; font: inherit; }
+#protokoll input[readonly] { background: var(--blau); }
+#protokoll label.haken { justify-content: space-between; align-items: center; white-space: normal; }
+input[type=checkbox] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--petrol); }
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12px; }
+th, td { border: 1px solid var(--linie); padding: 3px 4px; text-align: left; font-weight: 400; }
+th:first-child { width: 27%; }
+#protokoll table label { margin: 0; gap: 2px; }
+#protokoll table input:not([type=checkbox]) { border: 0; padding: 2px 0; }
+#bemerkung { min-height: 92px; margin-bottom: 14px; padding: 4px; border: 1px solid #94a3b8; white-space: pre-wrap; overflow-wrap: anywhere; }
+footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; align-items: end; margin-top: 6mm; }
+.unterschrift { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; }
+canvas { flex: 1; min-width: 0; width: 150px; height: 64px; border-bottom: 1px solid var(--linie); background: #f4f7f9; touch-action: none; cursor: crosshair; }
+#btnLoeschen { padding: 6px 10px; font-size: 13px; }
+
+/* Ablage-Fenster */
+dialog { width: min(480px, 92vw); padding: 22px; border: 0; border-radius: 6px; }
+dialog::backdrop { background: rgb(15 23 42 / .5); }
+dialog h2 { text-decoration: none; color: var(--petrol); }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0 0 18px; }
+dt { color: #475569; } dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Smartphone: einspaltig, größere Felder */
+@media screen and (max-width: 720px) {
+  body { font-size: 16px; }
+  #protokoll { padding: 18px 16px; }
+  .spalten, footer { grid-template-columns: 1fr; }
+  section, section:nth-child(even) { padding: 0 0 22px; border: 0; }
+  #protokoll label { margin-bottom: 14px; }
+  #protokoll input:not([type=checkbox]) { padding: 7px 3px; }
+  input[type=checkbox] { width: 28px; height: 28px; }
+  #protokoll table input:not([type=checkbox]) { padding: 5px 0; font-size: 16px; }
+  canvas { flex-basis: 100%; height: 110px; }
+  .leiste { position: static; }
+  .leiste label { flex-basis: 100%; order: -1; }
+  .leiste button { flex: 1; padding: 12px 8px; }
+}
+
+/* PDF: genau eine A4-Seite im alten Layout, ohne Bedienelemente */
+@media print {
+  @page { size: A4; margin: 10mm 14mm; }
+  body { background: none; font-size: 9.4pt; }
+  :focus-visible { outline: none; }
+  .leiste, .legende, #btnLoeschen, dialog { display: none !important; }
+  #protokoll { max-width: none; margin: 0; padding: 0; }
+  #protokoll input[readonly], canvas { background: none; }
+  #protokoll label, section p { margin-bottom: 1.9mm; }
+  h1 { margin-bottom: 5mm; font-size: 14pt; } h2 { font-size: 12pt; } h3 { font-size: 11pt; }
+  .zeile { flex-wrap: nowrap; }
+  .zeile label { min-width: 0; }
+  section, section:nth-child(even) { padding-bottom: 5mm; }
+  table { font-size: 7.5pt; }
+  footer { margin-top: 4mm; }
+  #bemerkung { border: 0; padding: 0; }
+  section, footer { break-inside: avoid; }
+  input[type=checkbox] { appearance: none; width: 4mm; height: 4mm; border: 1px solid var(--linie); }
+  input[type=checkbox]:checked { background: linear-gradient(45deg, transparent 46%, #000 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, #000 46% 54%, transparent 54%); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
