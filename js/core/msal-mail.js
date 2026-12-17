@@ -21,7 +21,7 @@ function initMSAL() {
 }
 
 async function sendDirectOutlookMail() {
-  if (typeof completedUnits === 'undefined' || completedUnits.length === 0) {
+  if (currentProtocolType !== 'switchbox' && completedUnits.length === 0) {
     alert("Bitte zuerst mindestens eine Einheit erfassen!");
     return;
   }
@@ -50,9 +50,9 @@ async function sendDirectOutlookMail() {
       return await msalInstance.acquireTokenPopup({ scopes: ["Mail.Send"] });
     });
 
-    const project = document.getElementById('inProject').value;
-    const location = document.getElementById('inLocation').value;
-    const dateStr = document.getElementById('lblDate').textContent;
+    const project = currentProtocolType === 'switchbox' ? fieldValue('sw_box_id') : fieldValue('inProject');
+    const location = currentProtocolType === 'switchbox' ? fieldValue('sw_address') : fieldValue('inLocation');
+    const dateStr = new Date().toLocaleDateString('de-DE');
 
     const { blob, filename } = generateVectorPDF(true);
     
@@ -66,7 +66,7 @@ async function sendDirectOutlookMail() {
           subject: `Spleißprotokoll: ${project} - ${location}`,
           body: {
             contentType: "Text",
-            content: `Hallo Technik-Team,\n\nanbei das Spleißprotokoll für ${project} (${location}).\n\nFirma: ${APP_CONFIG.companyName}\nDatum: ${dateStr}\nErfasste Einheiten: ${completedUnits.length}`
+            content: `Hallo Technik-Team,\n\nanbei das Spleißprotokoll für ${project} (${location}).\n\nFirma: ${APP_CONFIG.companyName}\nDatum: ${dateStr}`
           },
           toRecipients: APP_CONFIG.recipients.map(addr => ({ emailAddress: { address: addr } })),
           attachments: [
