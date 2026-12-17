@@ -41,6 +41,17 @@ auswahl('RE_Typ', REGLERTYPEN);
   status.value = e.target.value && (status.value || 'Ein');
 }));
 
+// Zeit bei Trinkwassererwärmung = Nutzungszeit des ersten WW-Kreises, bis sie von Hand geändert wird
+const wwZeit = form.elements.TW_Ze;
+let wwZeitVonHand = false;
+wwZeit.addEventListener('input', () => { wwZeitVonHand = wwZeit.value.trim() !== ''; });
+const wwZeitUebernehmen = () => {
+  if (wwZeitVonHand) return;
+  const k = [2, 3, 4].find(n => form.elements[`R${n}_N`].value.trim().toUpperCase() === 'WW');
+  wwZeit.value = k ? form.elements[`R${k}_Z`].value : '';
+};
+['input', 'change'].forEach(art => $('regelkreise').addEventListener(art, wwZeitUebernehmen));
+
 // STW / STB: ankreuzen, was die Station hat
 document.querySelectorAll('[data-feld]').forEach(haken => {
   haken.onchange = () => {
