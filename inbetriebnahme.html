@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inbetriebnahmeprotokoll</title>
+  <link rel="stylesheet" href="css/inbetriebnahme.css">
+</head>
+<body>
+
+<!-- Bedienleiste, erscheint nicht im PDF -->
+<nav class="leiste">
+  <a href="index.html">Zurück</a>
+  <label>Anlage aus Salesforce (Demo) <select id="anlage"></select></label>
+  <button type="button" id="btnPdf">PDF erstellen</button>
+  <button type="button" id="btnAblegen" class="haupt">In Salesforce ablegen</button>
+</nav>
+<p class="legende"><span class="sf">Blau</span> kommt fest aus Salesforce. Alles andere tragt ihr vor Ort ein. Vorbelegte Werte sind änderbar.</p>
+
+<form id="protokoll" autocomplete="off">
+  <header><img src="GUH_Logo.png" alt="Geothermie Unterhaching"><h1>Inbetriebnahmeprotokoll</h1></header>
+
+  <div class="spalten">
+    <section>
+      <h2>Objekt/Gerät:</h2>
+      <label>Straße/Hsnr.: <input name="AN_Strasse" readonly></label>
+      <label>PLZ/Ort: <input name="AN_Ort" readonly></label>
+      <label>Anlagennummer: <input name="AN_Nr"></label>
+      <label>Anlagentyp: <input name="AN_Typ"></label>
+      <div class="zeile"><label>Reglernummer: <input name="RE_Nr" readonly></label><label>Leistung: <input name="AN_kW" readonly></label></div>
+      <label class="halb">Baujahr: <input name="AN_Bj"></label>
+    </section>
+    <section>
+      <h2>Auftraggeber/Kunde:</h2>
+      <p>Name: <u>Geothermie Unterhaching</u></p>
+      <p>Straße: <u>Bahnhofsweg 8</u></p>
+      <p>PLZ/Ort: <u>82008 Unterhaching</u></p>
+      <label>Ansprechpartner/HZB: <input name="KO_Name"></label>
+      <label>Telefon: <input name="KO_Tel" type="tel"></label>
+    </section>
+
+    <section>
+      <h2>Inbetriebnahme:</h2>
+      <h3>1. Regelungstechnik</h3>
+      <label>Reglertyp: <input name="RE_Typ"></label>
+      <label>Reglerart: <input name="RE_Art"></label>
+      <label>WMZ NR: <input name="WM_Nr"></label>
+      <div class="zeile"><label>Typ: <input name="WM_Typ"></label><label>Qp: <input name="WM_Qp"></label></div>
+      <div class="zeile"><label>Eichdatum: <input name="WM_Ei"></label><label>WMZ Stand: <input name="WM_St"></label></div>
+      <table id="regelkreise"></table>
+    </section>
+    <section>
+      <h3>3. Trinkwassererwärmung</h3>
+      <label class="haken">Zirkulation: <input type="checkbox" name="TW_Zirkulation"></label>
+      <div class="zeile"><label>WWB Min: <input name="TW_Mi" inputmode="decimal"> °C</label><label>Max: <input name="TW_Ma" inputmode="decimal"> °C</label></div>
+      <div class="zeile"><label class="haken">Vorrang WWB: <input type="checkbox" name="TW_Vorrang"></label><label>Zeit: <input name="TW_Ze"></label></div>
+      <div class="zeile"><label>RL-Begr. HZ: <input name="TW_Hz" inputmode="decimal"> °C</label><label>WW: <input name="TW_Ww" inputmode="decimal"> °C</label></div>
+      <h3>4. LWL-Netz/Switch</h3>
+      <label>MAC Adresse: <input name="SW_Mac"></label>
+      <label>Baudrate: <input name="SW_Baud" inputmode="numeric"></label>
+      <label>Switch-IP: <input name="SW_IP"></label>
+    </section>
+
+    <section>
+      <h3>2. Sicherheitseinrichtung der Hauszentrale</h3>
+      <div class="zeile"><label>Sek.-Druck: <input name="SI_P" inputmode="decimal"> bar</label><label>Sich.-Ventil: <input name="SI_V" inputmode="decimal"> bar</label></div>
+      <div class="zeile"><label>STW: <input name="SI_W" inputmode="decimal"> °C</label><label>STB: <input name="SI_B" inputmode="decimal"> °C</label></div>
+      <label class="haken">Einstellungen in Absprache mit Kunden oder Heizungsbauer: <input type="checkbox" name="IN_Absprache"></label>
+      <label class="haken">Betriebsvorschriften ausgehändigt: <input type="checkbox" name="IN_Vorschriften"></label>
+      <label class="haken">HZB anwesend: <input type="checkbox" name="IN_HZB"></label>
+      <label class="haken">Foto Gesamtanlage: <input type="checkbox" name="IN_Foto"></label>
+    </section>
+    <section>
+      <h3>5. Bemerkung</h3>
+      <div id="bemerkung" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Bemerkung"></div>
+      <label class="haken">Potenzialausgleich vorhanden: <input type="checkbox" name="IN_Potenzial"></label>
+      <label class="haken">Energieversorger GUH anwesend: <input type="checkbox" name="IN_GUH"></label>
+    </section>
+  </div>
+
+  <footer>
+    <label>Ort, Datum: <input name="IN_OrtDatum"></label>
+    <div class="unterschrift">Unterschrift: <canvas id="unterschrift" width="900" height="240" aria-label="Unterschriftsfeld"></canvas>
+      <button type="button" id="btnLoeschen">Löschen</button></div>
+  </footer>
+</form>
+
+<dialog id="ablage">
+  <h2>Demo: So würde es abgelegt</h2>
+  <p>Es wurde nichts an Salesforce übertragen.</p>
+  <dl><dt>Objekt</dt><dd id="abObjekt"></dd><dt>Datei</dt><dd id="abDatei"></dd><dt>Felder</dt><dd id="abFelder"></dd><dt>Noch leer</dt><dd id="abLeer"></dd></dl>
+  <form method="dialog"><button class="haupt">Schließen</button></form>
+</dialog>
+
+<script src="js/inbetriebnahme-daten.js"></script>
+<script src="js/inbetriebnahme.js"></script>
+</body>
+</html>
