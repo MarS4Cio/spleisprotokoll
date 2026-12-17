@@ -17,7 +17,6 @@ const STANDARDWERTE = {
   AN_Bj: heute.toLocaleDateString('de-DE', { month: '2-digit', year: 'numeric' }).replace('.', '/'),
   WM_Typ: 'UH50',
   WM_St: '0,000',
-  R1_Z: NUTZUNGSZEIT,
   R1_S: 'Ein',
   TW_Hz: '50',
   TW_Ww: '60',

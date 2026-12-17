@@ -1,13 +1,13 @@
 const $ = id => document.getElementById(id);
 const form = $('protokoll');
 
-// Regelkreise: 1 ist immer Fernwärme, nur dort gibt es eine Ventillaufzeit
+// Regelkreise: 1 ist immer Fernwärme, nur dort gibt es eine Ventillaufzeit, dafür keine Nutzungszeit
 const attr = (k, feld, name) => `name="R${k}_${feld}" aria-label="Regelkreis ${k} ${name}"`;
 const zeile = (name, zelle) => `<tr><th>${name}</th>${[1, 2, 3, 4].map(zelle).join('')}</tr>`;
 $('regelkreise').innerHTML =
   zeile('Regelkreise', k => k === 1 ? '<th>1- FW</th>' : `<th><label>${k}- <select ${attr(k, 'N', 'Name')}></select></label></th>`) +
   `<tr><th>Ventillaufzeit</th><td><input ${attr(1, 'V', 'Ventillaufzeit')}></td><td colspan="3"></td></tr>` +
-  zeile('Nutzungszeit', k => `<td><textarea ${attr(k, 'Z', 'Nutzungszeit')} rows="2"></textarea></td>`) +
+  zeile('Nutzungszeit', k => k === 1 ? '<td></td>' : `<td><textarea ${attr(k, 'Z', 'Nutzungszeit')} rows="2"></textarea></td>`) +
   zeile('Status', k => `<td><select ${attr(k, 'S', 'Status')}></select></td>`);
 
 // Auswahlliste füllen. „Andere …“ wird zum Textfeld, leer gelassen kommt die Liste zurück.
