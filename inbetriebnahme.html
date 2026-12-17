@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inbetriebnahmeprotokoll</title>
-  <link rel="stylesheet" href="css/inbetriebnahme.css?v=4">
+  <link rel="stylesheet" href="css/inbetriebnahme.css?v=5">
 </head>
 <body>
 
@@ -51,7 +51,7 @@
       <table id="regelkreise"></table>
       <h3>2. Sicherheitseinrichtung der Hauszentrale</h3>
       <div class="zeile"><label>Sek.-Druck: <input name="SI_P" inputmode="decimal"> bar</label><label>Sich.-Ventil: <input name="SI_V" inputmode="decimal"> bar</label></div>
-      <div class="zeile"><div class="wahl"><input type="checkbox" id="hatSTW" data-feld="SI_W"><label for="hatSTW">STW:</label><input name="SI_W" aria-label="STW in °C" inputmode="decimal" disabled> °C</div><div class="wahl"><input type="checkbox" id="hatSTB" data-feld="SI_B"><label for="hatSTB">STB:</label><input name="SI_B" aria-label="STB in °C" inputmode="decimal" disabled> °C</div></div>
+      <div class="zeile"><div class="wahl"><input type="checkbox" id="hatSTW" name="SI_HatSTW" data-feld="SI_W"><label for="hatSTW">STW:</label><input name="SI_W" aria-label="STW in °C" inputmode="decimal" disabled> °C</div><div class="wahl"><input type="checkbox" id="hatSTB" name="SI_HatSTB" data-feld="SI_B"><label for="hatSTB">STB:</label><input name="SI_B" aria-label="STB in °C" inputmode="decimal" disabled> °C</div></div>
     </section>
     <section>
       <h3>3. Trinkwassererwärmung</h3>
@@ -93,7 +93,7 @@
   <form method="dialog"><button class="haupt">Schließen</button></form>
 </dialog>
 
-<script src="js/inbetriebnahme-daten.js?v=4"></script>
-<script src="js/inbetriebnahme.js?v=4"></script>
+<script src="js/inbetriebnahme-daten.js?v=5"></script>
+<script src="js/inbetriebnahme.js?v=5"></script>
 </body>
 </html>
