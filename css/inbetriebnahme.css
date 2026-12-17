@@ -7,8 +7,7 @@ body { margin: 0; background: #e9eef1; color: #0f172a; font: 15px/1.35 Montserra
 /* Bedienleiste */
 .leiste { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 16px; background: var(--petrol); color: #fff; }
 .leiste a { color: #fff; padding: 10px 0; }
-.leiste label { flex: 1; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
-.leiste select { flex: 1; min-width: 200px; max-width: 360px; padding: 9px; font: inherit; border: 0; border-radius: 4px; }
+.leiste strong { flex: 1; font-weight: 600; }
 button { padding: 10px 16px; border: 1px solid var(--petrol); border-radius: 4px; background: #fff; color: var(--petrol); font: 600 15px Montserrat, Arial, sans-serif; cursor: pointer; }
 button.haupt { background: #c2410c; border-color: #c2410c; color: #fff; }
 .legende { max-width: 210mm; margin: 14px auto 0; padding: 0 16px; }
@@ -25,25 +24,32 @@ h2 { font-size: 17px; } h3 { font-size: 16px; }
 section > :not(h2) + h3 { margin-top: 24px; }
 .spalten { display: grid; grid-template-columns: 1fr 1fr; }
 section { padding: 0 5mm 8mm 0; min-width: 0; }
-section:nth-child(even) { padding: 0 0 8mm 5mm; border-left: 1px solid var(--linie); }
+.spalten section:nth-child(even) { padding: 0 0 8mm 5mm; border-left: 1px solid var(--linie); }
 section p { margin: 0 0 9px; }
 #protokoll label { display: flex; align-items: baseline; gap: 6px; margin-bottom: 9px; white-space: nowrap; }
 .zeile { display: flex; gap: 10px; }
 .zeile { flex-wrap: wrap; column-gap: 10px; row-gap: 0; }
 .zeile label { flex: 1 1 0; min-width: max-content; }
 .zeile input:not([type=checkbox]) { width: 0 !important; min-width: 2.6em !important; }
-.zeile input[readonly] { min-width: 3.9em !important; }
 .halb { width: 55%; }
-#protokoll input:not([type=checkbox]) { flex: 1; width: 100%; min-width: 0; padding: 2px 3px; border: 0; border-bottom: 1px solid var(--linie); border-radius: 0; background: none; color: inherit; font: inherit; }
-#protokoll input[readonly] { background: var(--blau); }
+#protokoll input:not([type=checkbox]), #protokoll select, textarea { flex: 1; width: 100%; min-width: 0; padding: 2px 3px; border: 0; border-bottom: 1px solid var(--linie); border-radius: 0; background: none; color: inherit; font: inherit; }
+#protokoll input[readonly] { background: var(--blau); font-size: .92em; }
 #protokoll label.haken { justify-content: space-between; align-items: center; white-space: normal; }
 input[type=checkbox] { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--petrol); }
 table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 12px; }
 th, td { border: 1px solid var(--linie); padding: 3px 4px; text-align: left; font-weight: 400; }
 th:first-child { width: 27%; }
 #protokoll table label { margin: 0; gap: 2px; }
-#protokoll table input:not([type=checkbox]) { border: 0; padding: 2px 0; }
-#bemerkung { min-height: 92px; margin-bottom: 14px; padding: 4px; border: 1px solid #94a3b8; white-space: pre-wrap; overflow-wrap: anywhere; }
+#protokoll table input:not([type=checkbox]), #protokoll table select, textarea { border: 0; padding: 2px 0; }
+textarea { display: block; height: 2.9em; resize: none; overflow: hidden; background: none; color: inherit; font: inherit; }
+/* Auswahlfelder: kleiner Pfeil statt Browser-Optik */
+#protokoll select { appearance: none; cursor: pointer; background: linear-gradient(45deg, transparent 50%, var(--petrol) 50%) right 5px center / 5px 5px no-repeat, linear-gradient(-45deg, transparent 50%, var(--petrol) 50%) right 0 center / 5px 5px no-repeat; }
+/* STW / STB: erst ankreuzen, dann Wert */
+.wahl { display: flex; flex: 1 1 0; align-items: center; gap: 6px; min-width: max-content; margin-bottom: 9px; }
+#protokoll .wahl label { margin: 0; min-width: 0; flex: none; }
+.breit { padding: 0 0 4mm; }
+.kaestchen { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10mm; }
+#bemerkung { min-height: 84px; margin-bottom: 14px; padding: 4px; border: 1px solid #94a3b8; white-space: pre-wrap; overflow-wrap: anywhere; }
 footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; align-items: end; margin-top: 6mm; }
 .unterschrift { display: flex; flex-wrap: wrap; align-items: end; gap: 6px; }
 canvas { flex: 1; min-width: 0; width: 150px; height: 64px; border-bottom: 1px solid var(--linie); background: #f4f7f9; touch-action: none; cursor: crosshair; }
@@ -60,15 +66,17 @@ dt { color: #475569; } dd { margin: 0; overflow-wrap: anywhere; }
 @media screen and (max-width: 720px) {
   body { font-size: 16px; }
   #protokoll { padding: 18px 16px; }
-  .spalten, footer { grid-template-columns: 1fr; }
-  section, section:nth-child(even) { padding: 0 0 22px; border: 0; }
+  .spalten, .kaestchen, footer { grid-template-columns: 1fr; }
+  section, .spalten section:nth-child(even) { padding: 0 0 22px; border: 0; }
   #protokoll label { margin-bottom: 14px; }
   #protokoll input:not([type=checkbox]) { padding: 7px 3px; }
   input[type=checkbox] { width: 28px; height: 28px; }
-  #protokoll table input:not([type=checkbox]) { padding: 5px 0; font-size: 16px; }
+  #protokoll select { padding: 7px 12px 7px 3px; }
+  #protokoll table input:not([type=checkbox]), #protokoll table select, textarea { padding: 5px 0; font-size: 16px; }
+  td, th { padding: 3px 2px; }
+  th:first-child { width: 25%; font-size: 11px; }
   canvas { flex-basis: 100%; height: 110px; }
   .leiste { position: static; }
-  .leiste label { flex-basis: 100%; order: -1; }
   .leiste button { flex: 1; padding: 12px 8px; }
 }
 
@@ -80,14 +88,18 @@ dt { color: #475569; } dd { margin: 0; overflow-wrap: anywhere; }
   .leiste, .legende, #btnLoeschen, dialog { display: none !important; }
   #protokoll { max-width: none; margin: 0; padding: 0; }
   #protokoll input[readonly], canvas { background: none; }
-  #protokoll label, section p { margin-bottom: 1.9mm; }
+  #protokoll select { background: none; }
+  #protokoll label, .wahl, section p { margin-bottom: 1.3mm; }
+  h2, h3 { margin-bottom: 2mm; }
+  section > :not(h2) + h3 { margin-top: 4mm; }
+  header img { height: 15mm; }
   h1 { margin-bottom: 5mm; font-size: 14pt; } h2 { font-size: 12pt; } h3 { font-size: 11pt; }
   .zeile { flex-wrap: nowrap; }
-  .zeile label { min-width: 0; }
-  section, section:nth-child(even) { padding-bottom: 5mm; }
+  .zeile label, .wahl { min-width: 0; }
+  section, .spalten section:nth-child(even) { padding-bottom: 3mm; }
   table { font-size: 7.5pt; }
   footer { margin-top: 4mm; }
-  #bemerkung { border: 0; padding: 0; }
+  #bemerkung { min-height: 16mm; margin-bottom: 3mm; border: 0; padding: 0; }
   section, footer { break-inside: avoid; }
   input[type=checkbox] { appearance: none; width: 4mm; height: 4mm; border: 1px solid var(--linie); }
   input[type=checkbox]:checked { background: linear-gradient(45deg, transparent 46%, #000 46% 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, #000 46% 54%, transparent 54%); print-color-adjust: exact; -webkit-print-color-adjust: exact; }

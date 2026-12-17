@@ -1,15 +1,26 @@
-// Alles, was später mit Salesforce verbunden wird, steht nur in dieser Datei.
+// Alle Vorgaben und die spätere Salesforce-Anbindung stehen nur in dieser Datei.
 
-// Feste Werte aus Salesforce (hier erfundene Beispiele, im Formular gesperrt)
-const ANLAGEN = [
-  { AN_Strasse: 'Musterstraße 12', AN_Ort: '12345 Musterstadt', RE_Nr: 'R-0001', AN_kW: '40 kW' },
-  { AN_Strasse: 'Beispielweg 3', AN_Ort: '12345 Musterstadt', RE_Nr: 'R-0002', AN_kW: '120 kW' }
-];
+// Diese Felder liefert später Salesforce (im Formular gesperrt)
+const SALESFORCE_FELDER = ['AN_Strasse', 'AN_Ort', 'RE_Nr', 'AN_kW'];
+const SALESFORCE_TEXT = 'Von Salesforce vorgegeben';
 
-// Eure üblichen Werte: werden vorbelegt und bleiben änderbar, z. B. SW_Baud: '9600'
+// Auswahllisten: neue Einträge einfach ergänzen. „Andere …“ für freien Text kommt automatisch dazu.
+const REGLERTYPEN = ['MR-12'];
+const REGELKREISE = ['WW', 'HK0', 'HK1', 'HK2'];
+
+// Übliche Werte: vorbelegt, aber änderbar
+const NUTZUNGSZEIT = '06:00 - 22:00';
+const STATUS = ['Ein', 'Aus'];
+const STW_STB = '99';
 const heute = new Date();
 const STANDARDWERTE = {
   AN_Bj: heute.toLocaleDateString('de-DE', { month: '2-digit', year: 'numeric' }).replace('.', '/'),
+  WM_Typ: 'UH50',
+  WM_St: '0,000',
+  R1_Z: NUTZUNGSZEIT,
+  R1_S: 'Ein',
+  TW_Hz: '50',
+  TW_Ww: '60',
   IN_OrtDatum: 'Unterhaching, ' + heute.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' })
 };
 
