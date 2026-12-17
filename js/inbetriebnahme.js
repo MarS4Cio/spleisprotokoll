@@ -1,20 +1,58 @@
 const $ = id => document.getElementById(id);
 const form = $('protokoll');
 
-// Regelkreise: Ventillaufzeit gibt es nur beim Fernwärmekreis
-const zelle = (k, feld, name) => `<input name="R${k}_${feld}" aria-label="Regelkreis ${k} ${name}">`;
+// Regelkreise: 1 ist immer Fernwärme, nur dort gibt es eine Ventillaufzeit
+const attr = (k, feld, name) => `name="R${k}_${feld}" aria-label="Regelkreis ${k} ${name}"`;
+const zeile = (name, zelle) => `<tr><th>${name}</th>${[1, 2, 3, 4].map(zelle).join('')}</tr>`;
 $('regelkreise').innerHTML =
-  `<tr><th>Regelkreise</th><th>1- FW</th>${[2, 3, 4].map(k => `<th><label>${k}- ${zelle(k, 'N', 'Name')}</label></th>`).join('')}</tr>` +
-  `<tr><th>Ventillaufzeit</th><td>${zelle(1, 'V', 'Ventillaufzeit')}</td><td colspan="3"></td></tr>` +
-  [['Z', 'Nutzungszeit'], ['S', 'Status']].map(([f, n]) =>
-    `<tr><th>${n}</th>${[1, 2, 3, 4].map(k => `<td>${zelle(k, f, n)}</td>`).join('')}</tr>`).join('');
+  zeile('Regelkreise', k => k === 1 ? '<th>1- FW</th>' : `<th><label>${k}- <select ${attr(k, 'N', 'Name')}></select></label></th>`) +
+  `<tr><th>Ventillaufzeit</th><td><input ${attr(1, 'V', 'Ventillaufzeit')}></td><td colspan="3"></td></tr>` +
+  zeile('Nutzungszeit', k => `<td><textarea ${attr(k, 'Z', 'Nutzungszeit')} rows="2"></textarea></td>`) +
+  zeile('Status', k => `<td><select ${attr(k, 'S', 'Status')}></select></td>`);
 
-// Werte eintragen
-const fuelle = werte => Object.entries(werte).forEach(([name, wert]) => { form.elements[name].value = wert; });
-ANLAGEN.forEach((a, i) => $('anlage').add(new Option(`${a.AN_Strasse}, ${a.RE_Nr}`, i)));
-$('anlage').onchange = () => fuelle(ANLAGEN[$('anlage').value]);
-fuelle(ANLAGEN[0]);
-fuelle(STANDARDWERTE);
+// Auswahlliste füllen. „Andere …“ wird zum Textfeld, leer gelassen kommt die Liste zurück.
+const ANDERE = 'Andere …';
+function auswahl(name, optionen, frei = true) {
+  const liste = form.elements[name];
+  [...optionen, ...(frei ? [ANDERE] : [])].forEach(o => liste.add(new Option(o, o)));
+  liste.addEventListener('change', () => {
+    if (liste.value !== ANDERE) return;
+    const feld = document.createElement('input');
+    feld.name = name;
+    feld.setAttribute('aria-label', liste.getAttribute('aria-label') || name);
+    feld.onblur = () => {
+      if (feld.value.trim()) return;
+      liste.selectedIndex = 0;
+      feld.replaceWith(liste);
+      liste.dispatchEvent(new Event('change'));
+    };
+    liste.replaceWith(feld);
+    feld.focus();
+  });
+  return liste;
+}
+auswahl('RE_Typ', REGLERTYPEN);
+[1, 2, 3, 4].forEach(k => auswahl(`R${k}_S`, ['', ...STATUS], false));
+
+// Kreis gewählt: übliche Zeit und Status eintragen. Kreis entfernt: beides leeren.
+[2, 3, 4].forEach(k => auswahl(`R${k}_N`, ['', ...REGELKREISE]).addEventListener('change', e => {
+  const zeit = form.elements[`R${k}_Z`], status = form.elements[`R${k}_S`];
+  zeit.value = e.target.value && (zeit.value || NUTZUNGSZEIT);
+  status.value = e.target.value && (status.value || 'Ein');
+}));
+
+// STW / STB: ankreuzen, was die Station hat
+document.querySelectorAll('[data-feld]').forEach(haken => {
+  haken.onchange = () => {
+    const feld = form.elements[haken.dataset.feld];
+    feld.disabled = !haken.checked;
+    feld.value = haken.checked ? STW_STB : '';
+  };
+});
+
+// Vorgaben eintragen
+SALESFORCE_FELDER.forEach(name => { form.elements[name].value = SALESFORCE_TEXT; });
+Object.entries(STANDARDWERTE).forEach(([name, wert]) => { form.elements[name].value = wert; });
 
 // Unterschrift mit Finger, Stift oder Maus
 const flaeche = $('unterschrift'), stift = flaeche.getContext('2d');
@@ -32,7 +70,7 @@ flaeche.onpointermove = e => {
 $('btnLoeschen').onclick = () => { stift.clearRect(0, 0, flaeche.width, flaeche.height); unterschrieben = false; };
 
 // PDF über die Druckfunktion des Browsers, der Seitentitel wird zum Dateinamen
-const dateiname = () => `Inbetriebnahme ${form.elements.AN_Strasse.value}`.replace(/[/\\?%*:|"<>]/g, '');
+const dateiname = () => `Inbetriebnahme ${form.elements.AN_Nr.value || heute.toLocaleDateString('de-DE')}`.replace(/[/\\?%*:|"<>]/g, '');
 $('btnPdf').onclick = () => { document.title = dateiname(); window.print(); };
 
 // Ablage: sammelt alle Felder unter denselben Namen wie in der Word-Vorlage für PDF Butler
@@ -41,13 +79,13 @@ $('btnAblegen').onclick = async () => {
   const leer = [];
   [...form.elements].filter(el => el.name).forEach(el => {
     felder[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
-    if (felder[el.name] === '') leer.push(el.name);
+    if (felder[el.name] === '' && !el.disabled) leer.push(el.name);
   });
   felder.IN_Text = $('bemerkung').innerText.trim();
   felder.IN_Sign = unterschrieben ? flaeche.toDataURL('image/png') : '';
   await anSalesforceUebergeben(felder);
 
-  $('abObjekt').textContent = `${felder.AN_Strasse}, ${felder.AN_Ort} (Regler ${felder.RE_Nr})`;
+  $('abObjekt').textContent = felder.AN_Nr ? `Anlage ${felder.AN_Nr}` : 'Anlagennummer fehlt noch';
   $('abDatei').textContent = dateiname() + '.pdf';
   $('abFelder').textContent = `${Object.keys(felder).length} Felder`;
   $('abLeer').textContent = `${leer.length} Eingabefelder` + (unterschrieben ? '' : ', Unterschrift fehlt');

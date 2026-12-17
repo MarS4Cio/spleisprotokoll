@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inbetriebnahmeprotokoll</title>
-  <link rel="stylesheet" href="css/inbetriebnahme.css">
+  <link rel="stylesheet" href="css/inbetriebnahme.css?v=2">
 </head>
 <body>
 
 <!-- Bedienleiste, erscheint nicht im PDF -->
 <nav class="leiste">
   <a href="index.html">Zurück</a>
-  <label>Anlage aus Salesforce (Demo) <select id="anlage"></select></label>
+  <strong>Demo</strong>
   <button type="button" id="btnPdf">PDF erstellen</button>
   <button type="button" id="btnAblegen" class="haupt">In Salesforce ablegen</button>
 </nav>
@@ -27,7 +27,8 @@
       <label>PLZ/Ort: <input name="AN_Ort" readonly></label>
       <label>Anlagennummer: <input name="AN_Nr"></label>
       <label>Anlagentyp: <input name="AN_Typ"></label>
-      <div class="zeile"><label>Reglernummer: <input name="RE_Nr" readonly></label><label>Leistung: <input name="AN_kW" readonly></label></div>
+      <label>Reglernummer: <input name="RE_Nr" readonly></label>
+      <label>Leistung: <input name="AN_kW" readonly></label>
       <label class="halb">Baujahr: <input name="AN_Bj"></label>
     </section>
     <section>
@@ -42,12 +43,15 @@
     <section>
       <h2>Inbetriebnahme:</h2>
       <h3>1. Regelungstechnik</h3>
-      <label>Reglertyp: <input name="RE_Typ"></label>
+      <label>Reglertyp: <select name="RE_Typ"></select></label>
       <label>Reglerart: <input name="RE_Art"></label>
       <label>WMZ NR: <input name="WM_Nr"></label>
       <div class="zeile"><label>Typ: <input name="WM_Typ"></label><label>Qp: <input name="WM_Qp"></label></div>
       <div class="zeile"><label>Eichdatum: <input name="WM_Ei"></label><label>WMZ Stand: <input name="WM_St"></label></div>
       <table id="regelkreise"></table>
+      <h3>2. Sicherheitseinrichtung der Hauszentrale</h3>
+      <div class="zeile"><label>Sek.-Druck: <input name="SI_P" inputmode="decimal"> bar</label><label>Sich.-Ventil: <input name="SI_V" inputmode="decimal"> bar</label></div>
+      <div class="zeile"><div class="wahl"><input type="checkbox" id="hatSTW" data-feld="SI_W"><label for="hatSTW">STW:</label><input name="SI_W" aria-label="STW in °C" inputmode="decimal" disabled> °C</div><div class="wahl"><input type="checkbox" id="hatSTB" data-feld="SI_B"><label for="hatSTB">STB:</label><input name="SI_B" aria-label="STB in °C" inputmode="decimal" disabled> °C</div></div>
     </section>
     <section>
       <h3>3. Trinkwassererwärmung</h3>
@@ -60,23 +64,20 @@
       <label>Baudrate: <input name="SW_Baud" inputmode="numeric"></label>
       <label>Switch-IP: <input name="SW_IP"></label>
     </section>
+  </div>
 
-    <section>
-      <h3>2. Sicherheitseinrichtung der Hauszentrale</h3>
-      <div class="zeile"><label>Sek.-Druck: <input name="SI_P" inputmode="decimal"> bar</label><label>Sich.-Ventil: <input name="SI_V" inputmode="decimal"> bar</label></div>
-      <div class="zeile"><label>STW: <input name="SI_W" inputmode="decimal"> °C</label><label>STB: <input name="SI_B" inputmode="decimal"> °C</label></div>
+  <section class="breit">
+    <h3>5. Bemerkung</h3>
+    <div id="bemerkung" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Bemerkung"></div>
+    <div class="kaestchen">
       <label class="haken">Einstellungen in Absprache mit Kunden oder Heizungsbauer: <input type="checkbox" name="IN_Absprache"></label>
       <label class="haken">Betriebsvorschriften ausgehändigt: <input type="checkbox" name="IN_Vorschriften"></label>
       <label class="haken">HZB anwesend: <input type="checkbox" name="IN_HZB"></label>
       <label class="haken">Foto Gesamtanlage: <input type="checkbox" name="IN_Foto"></label>
-    </section>
-    <section>
-      <h3>5. Bemerkung</h3>
-      <div id="bemerkung" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Bemerkung"></div>
       <label class="haken">Potenzialausgleich vorhanden: <input type="checkbox" name="IN_Potenzial"></label>
       <label class="haken">Energieversorger GUH anwesend: <input type="checkbox" name="IN_GUH"></label>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <footer>
     <label>Ort, Datum: <input name="IN_OrtDatum"></label>
@@ -92,7 +93,7 @@
   <form method="dialog"><button class="haupt">Schließen</button></form>
 </dialog>
 
-<script src="js/inbetriebnahme-daten.js"></script>
-<script src="js/inbetriebnahme.js"></script>
+<script src="js/inbetriebnahme-daten.js?v=2"></script>
+<script src="js/inbetriebnahme.js?v=2"></script>
 </body>
 </html>
