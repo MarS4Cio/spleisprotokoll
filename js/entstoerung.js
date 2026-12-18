@@ -65,11 +65,11 @@ $('btnAblegen').onclick = () => pruefen(async () => {
   const { felder, leer } = felderSammeln();
   felder.UN_SignTechniker = techniker.bild();
   felder.UN_SignKunde = kunde.bild();
-  await anSalesforceUebergeben(felder);
+  const gesendet = await ablegenOderWarten(felder);
   ablageZeigen({
     Objekt: 'Objekt aus Salesforce',
     Datei: dateiname() + '.pdf',
     Felder: `${Object.keys(felder).length} Felder`,
     'Noch leer': `${leer.length} Eingabefelder`
-  });
+  }, gesendet);
 }, false);

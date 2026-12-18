@@ -70,11 +70,11 @@ $('btnPdf').onclick = () => pdfErstellen(dateiname());
 $('btnAblegen').onclick = async () => {
   const { felder, leer } = felderSammeln();
   felder.IN_Sign = unterschrift.bild();
-  await anSalesforceUebergeben(felder);
+  const gesendet = await ablegenOderWarten(felder);
   ablageZeigen({
     Objekt: felder.AN_Nr ? `Anlage ${felder.AN_Nr}` : 'Anlagennummer fehlt noch',
     Datei: dateiname() + '.pdf',
     Felder: `${Object.keys(felder).length} Felder`,
     'Noch leer': `${leer.length} Eingabefelder` + (unterschrift.vorhanden() ? '' : ', Unterschrift fehlt')
-  });
+  }, gesendet);
 };

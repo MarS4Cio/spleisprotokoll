@@ -7,7 +7,9 @@ body { margin: 0; background: #e9eef1; color: #0f172a; font: 15px/1.35 Montserra
 /* Bedienleiste */
 .leiste { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 16px; background: var(--petrol); color: #fff; }
 .leiste a { color: #fff; padding: 10px 0; }
-.leiste strong { flex: 1; font-weight: 600; }
+.leiste strong { font-weight: 600; }
+.status { flex: 1; font-size: 13px; opacity: .9; }
+.status.offline { opacity: 1; font-weight: 600; color: #fde68a; }
 button { padding: 10px 16px; border: 1px solid var(--petrol); border-radius: 4px; background: #fff; color: var(--petrol); font: 600 15px Montserrat, Arial, sans-serif; cursor: pointer; }
 button.haupt { background: #c2410c; border-color: #c2410c; color: #fff; }
 .legende { max-width: 210mm; margin: 14px auto 0; padding: 0 16px; }
@@ -78,6 +80,7 @@ dt { color: #475569; } dd { margin: 0; overflow-wrap: anywhere; }
   canvas { flex-basis: 100%; height: 110px; }
   .leiste { position: static; }
   .leiste button { flex: 1; padding: 12px 8px; }
+  .status { flex-basis: 100%; order: 1; }
 }
 
 /* PDF: genau eine A4-Seite im alten Layout, ohne Bedienelemente */
